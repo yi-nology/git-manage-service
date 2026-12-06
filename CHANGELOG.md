@@ -4,6 +4,28 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.13.1] - 2026-12-06
+
+### 修复
+
+- **主干编译失败（#28）**：`github.com/oekit/pkg` v0.48.0（commit `a16dd41`）删除了公开 API
+  `errors.Errorf`，而本仓 PR #27 把 pkg 地板抬到 v0.61.5 时没有同步抬
+  `github.com/yi-nology/git-ferry-core`（仍钉 v0.35.1，其源码有 286 处
+  `oekiterrors.Errorf`）⇒ MVS 把 pkg 解析到 v0.61.5 ⇒ main 编译不过
+  （CI 自 2026-11-25 起红在 `Run Go unit tests`）。现把 git-ferry-core 抬到
+  **v0.42.0**——逐 tag 全量扫描确认的第一个不再调用 `errors.Errorf` 的版本
+  （v0.41.0 仍有 289 处）。本仓用到的 18 个符号在 v0.42.0 全部存在，逐结构体
+  比对旧字段一个没少（只有新增：SyncConfig +5、CreateTaskRequest +1、SyncRun +2）。
+
+### Changed
+
+- MVS 连带抬升 2 个间接依赖，`go.mod` 一共只动 3 个模块：
+  `github.com/yi-nology/git-ferry-core` v0.35.1 → v0.42.0、
+  `github.com/oekit/redisx` v0.13.2 → v0.15.0（间接）、
+  `modernc.org/libc` v1.80.2 → v1.81.0（间接）。
+  pkg v0.61.5 / go-git-platform v0.140.0 / modernc.org/sqlite v1.62.0 本仓
+  本就更高，未动。
+
 ## [0.13.0] - 2026-11-13
 
 仓级兼容垫片清仓（**BREAKING**）。**下游要做什么**：仓外若有引用下列符号的代码，
