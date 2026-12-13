@@ -3,7 +3,7 @@ module github.com/yi-nology/git-manage-service
 go 1.27.4
 
 require (
-	github.com/alicebob/miniredis/v2 v2.40.0
+	github.com/alicebob/miniredis/v2 v2.41.0
 	github.com/cloudwego/hertz v0.10.6
 	github.com/cloudwego/kitex v0.16.4
 	github.com/cloudwego/prutal v0.2.1
@@ -12,9 +12,9 @@ require (
 	github.com/hertz-contrib/monitor-prometheus v0.1.3
 	github.com/minio/minio-go/v7 v7.4.1
 	github.com/oagentkit/guardx v0.30.0
-	github.com/oekit/pkg v0.61.5
+	github.com/oekit/pkg v0.82.0
 	github.com/prometheus/client_golang v1.25.0
-	github.com/redis/go-redis/v9 v9.23.0
+	github.com/redis/go-redis/v9 v9.24.1
 	github.com/robfig/cron/v3 v3.0.1
 	github.com/sashabaranov/go-openai v1.43.0
 	github.com/sirupsen/logrus v1.10.2
@@ -127,9 +127,9 @@ require (
 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
 	github.com/ncruces/go-strftime v1.1.0 // indirect
 	github.com/next-bin/go-gitee v0.0.0-20260521141902-36ce436eee18 // indirect
-	github.com/oekit/concurrency v0.40.0 // indirect
-	github.com/oekit/logx v0.12.0 // indirect
-	github.com/oekit/redisx v0.15.0 // indirect
+	github.com/oekit/concurrency v0.51.0 // indirect
+	github.com/oekit/logx v0.15.1 // indirect
+	github.com/oekit/redisx v0.20.2 // indirect
 	github.com/oklog/ulid/v2 v2.1.2 // indirect
 	github.com/pandatix/go-abnf v0.5.5 // indirect
 	github.com/pelletier/go-toml/v2 v2.4.3 // indirect
