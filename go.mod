@@ -12,7 +12,7 @@ require (
 	github.com/hertz-contrib/monitor-prometheus v0.1.3
 	github.com/minio/minio-go/v7 v7.4.1
 	github.com/oagentkit/guardx v0.30.0
-	github.com/oekit/pkg v0.82.0
+	github.com/oekit/pkg v0.84.0
 	github.com/prometheus/client_golang v1.25.0
 	github.com/redis/go-redis/v9 v9.24.1
 	github.com/robfig/cron/v3 v3.0.1
@@ -129,7 +129,7 @@ require (
 	github.com/next-bin/go-gitee v0.0.0-20260521141902-36ce436eee18 // indirect
 	github.com/oekit/concurrency v0.51.0 // indirect
 	github.com/oekit/logx v0.15.1 // indirect
-	github.com/oekit/redisx v0.20.2 // indirect
+	github.com/oekit/redisx v0.21.0 // indirect
 	github.com/oklog/ulid/v2 v2.1.2 // indirect
 	github.com/pandatix/go-abnf v0.5.5 // indirect
 	github.com/pelletier/go-toml/v2 v2.4.3 // indirect
