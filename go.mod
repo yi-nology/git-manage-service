@@ -1,6 +1,6 @@
 module github.com/yi-nology/git-manage-service
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/alicebob/miniredis/v2 v2.41.0
@@ -11,8 +11,8 @@ require (
 	github.com/google/uuid v1.6.0
 	github.com/hertz-contrib/monitor-prometheus v0.1.3
 	github.com/minio/minio-go/v7 v7.4.1
-	github.com/oagentkit/guardx v0.30.0
-	github.com/oekit/pkg v0.84.0
+	github.com/oagentkit/guardx v0.34.0
+	github.com/oekit/pkg v0.85.0
 	github.com/prometheus/client_golang v1.25.0
 	github.com/redis/go-redis/v9 v9.24.1
 	github.com/robfig/cron/v3 v3.0.1
@@ -71,7 +71,7 @@ require (
 	github.com/go-ole/go-ole v1.3.0 // indirect
 	github.com/go-openapi/core/json v0.0.5 // indirect
 	github.com/go-openapi/errors v0.22.9 // indirect
-	github.com/go-openapi/go-yaml v0.0.6 // indirect
+	github.com/go-openapi/go-yaml v0.0.7 // indirect
 	github.com/go-openapi/jsonpointer v1.0.4 // indirect
 	github.com/go-openapi/strfmt v0.28.1 // indirect
 	github.com/go-openapi/swag v0.31.0 // indirect
@@ -131,7 +131,7 @@ require (
 	github.com/next-bin/go-gitee v0.0.0-20260521141902-36ce436eee18 // indirect
 	github.com/oekit/concurrency v0.51.0 // indirect
 	github.com/oekit/logx v0.15.1 // indirect
-	github.com/oekit/redisx v0.21.0 // indirect
+	github.com/oekit/redisx v0.22.0 // indirect
 	github.com/oklog/ulid/v2 v2.1.2 // indirect
 	github.com/pandatix/go-abnf v0.5.5 // indirect
 	github.com/pelletier/go-toml/v2 v2.4.3 // indirect
@@ -166,8 +166,8 @@ require (
 	github.com/valyala/fasttemplate v1.2.2 // indirect
 	github.com/wailsapp/go-webview2 v1.0.23 // indirect
 	github.com/xanzy/ssh-agent v0.3.3 // indirect
-	github.com/yi-nology/go-gitcode v0.17.0 // indirect
-	github.com/yi-nology/go-gongfeng v0.5.0 // indirect
+	github.com/yi-nology/go-gitcode v0.18.0 // indirect
+	github.com/yi-nology/go-gongfeng v0.7.2 // indirect
 	github.com/yuin/gopher-lua v1.1.2 // indirect
 	github.com/zeebo/xxh3 v1.2.1 // indirect
 	gitlab.com/gitlab-org/api/client-go/v3 v3.70.0 // indirect
