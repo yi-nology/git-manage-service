@@ -129,7 +129,7 @@ require (
 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
 	github.com/ncruces/go-strftime v1.2.2 // indirect
 	github.com/next-bin/go-gitee v0.0.0-20260521141902-36ce436eee18 // indirect
-	github.com/oekit/concurrency v0.51.0 // indirect
+	github.com/oekit/concurrency v0.52.0 // indirect
 	github.com/oekit/logx v0.16.0 // indirect
 	github.com/oekit/redisx v0.24.0 // indirect
 	github.com/oklog/ulid/v2 v2.1.2 // indirect
