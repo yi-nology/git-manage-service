@@ -131,7 +131,7 @@ require (
 	github.com/next-bin/go-gitee v0.0.0-20260521141902-36ce436eee18 // indirect
 	github.com/oekit/concurrency v0.51.0 // indirect
 	github.com/oekit/logx v0.15.1 // indirect
-	github.com/oekit/redisx v0.23.0 // indirect
+	github.com/oekit/redisx v0.24.0 // indirect
 	github.com/oklog/ulid/v2 v2.1.2 // indirect
 	github.com/pandatix/go-abnf v0.5.5 // indirect
 	github.com/pelletier/go-toml/v2 v2.4.3 // indirect
