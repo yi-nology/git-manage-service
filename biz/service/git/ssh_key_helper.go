@@ -3,7 +3,7 @@ package git
 import (
 	"net"
 
-	"github.com/yi-nology/go-git-platform/pkg/credential"
+	"github.com/yi-nology/go-git-platform/auth/credential"
 	ssh2 "golang.org/x/crypto/ssh"
 )
 

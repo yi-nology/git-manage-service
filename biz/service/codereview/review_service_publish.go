@@ -16,6 +16,7 @@ import (
 	"github.com/yi-nology/git-manage-service/biz/service/llm"
 	"github.com/yi-nology/git-manage-service/biz/service/rag"
 	"github.com/yi-nology/git-manage-service/pkg/logger"
+	"github.com/yi-nology/go-git-platform/model"
 	"github.com/yi-nology/go-git-platform/provider"
 )
 
@@ -76,7 +77,7 @@ func publishComments(ctx context.Context, p provider.DiffManager, owner, repo st
 	// Collect filtered findings and build inline review comments
 	type inlineEntry struct {
 		finding *Finding
-		comment provider.ReviewComment
+		comment model.ReviewComment
 	}
 	var entries []inlineEntry
 	for _, f := range result.Findings {
@@ -88,7 +89,7 @@ func publishComments(ctx context.Context, p provider.DiffManager, owner, repo st
 		}
 		entries = append(entries, inlineEntry{
 			finding: f,
-			comment: provider.ReviewComment{
+			comment: model.ReviewComment{
 				Path: f.FilePath,
 				Body: BuildInlineComment(f),
 				Line: f.NewLine,
@@ -96,7 +97,7 @@ func publishComments(ctx context.Context, p provider.DiffManager, owner, repo st
 		})
 	}
 
-	reviewComments := make([]provider.ReviewComment, 0, len(entries))
+	reviewComments := make([]model.ReviewComment, 0, len(entries))
 	for _, e := range entries {
 		reviewComments = append(reviewComments, e.comment)
 	}

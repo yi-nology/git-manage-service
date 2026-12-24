@@ -6,7 +6,7 @@ import (
 	"github.com/yi-nology/git-manage-service/biz/dal/db"
 	"github.com/yi-nology/git-manage-service/biz/model/api"
 	"github.com/yi-nology/git-manage-service/biz/service/git"
-	"github.com/yi-nology/go-git-platform/provider"
+	rt "github.com/yi-nology/go-git-platform/runtime"
 )
 
 func AutoDetect(repoKey string) (*api.AutoDetectResp, error) {
@@ -42,7 +42,7 @@ func AutoDetect(repoKey string) (*api.AutoDetectResp, error) {
 			continue
 		}
 
-		result, err := provider.DetectPlatform(remote.FetchURL)
+		result, err := rt.DetectPlatform(remote.FetchURL)
 		if err != nil {
 			continue
 		}

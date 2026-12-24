@@ -14,6 +14,7 @@ import (
 	"github.com/yi-nology/git-manage-service/biz/service/provider_manager"
 	"github.com/yi-nology/git-manage-service/pkg/configs"
 	"github.com/yi-nology/go-git-platform/provider"
+	rt "github.com/yi-nology/go-git-platform/runtime"
 )
 
 func ListBindings(repoKey string, providerConfigID uint) ([]api.RepoProviderBindingDTO, error) {
@@ -269,7 +270,7 @@ func detectRemoteName(repoPath string, pc *po.ProviderConfig, owner, repoName st
 		if remote.FetchURL == "" {
 			continue
 		}
-		result, err := provider.DetectPlatform(remote.FetchURL)
+		result, err := rt.DetectPlatform(remote.FetchURL)
 		if err != nil {
 			continue
 		}
