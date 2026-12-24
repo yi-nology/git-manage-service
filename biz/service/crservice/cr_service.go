@@ -12,6 +12,7 @@ import (
 	"github.com/yi-nology/git-manage-service/biz/model/po"
 	"github.com/yi-nology/git-manage-service/biz/service/provider_manager"
 	servicePkg "github.com/yi-nology/git-manage-service/pkg/service"
+	"github.com/yi-nology/go-git-platform/model"
 	"github.com/yi-nology/go-git-platform/provider"
 )
 
@@ -122,7 +123,7 @@ func SyncCRs(ctx context.Context, repoKey, state string) (int, error) {
 		return 0, err
 	}
 	crs, _, err := p.ListCRs(ctx, provider.ListCROptions{
-		Owner: owner, Repo: repoName, State: provider.CRState(state), Page: 1, PerPage: 100,
+		Owner: owner, Repo: repoName, State: model.CRState(state), Page: 1, PerPage: 100,
 	})
 	if err != nil {
 		return 0, err
@@ -151,11 +152,11 @@ func SyncCRs(ctx context.Context, repoKey, state string) (int, error) {
 			existing.MergeStatus = cr.MergeStatus
 			existing.Labels = cr.Labels
 			existing.WebURL = cr.WebURL
-			if cr.State == provider.CRStateMerged {
+			if cr.State == model.CRStateMerged {
 				now := time.Now()
 				existing.MergedAt = &now
 			}
-			if cr.State == provider.CRStateClosed {
+			if cr.State == model.CRStateClosed {
 				now := time.Now()
 				existing.ClosedAt = &now
 			}
@@ -212,7 +213,7 @@ func resolveRepoProvider(repoKey string) (*po.Repo, provider.Provider, string, s
 	return repo, p, owner, repoName, repo.ProviderConfigID, nil
 }
 
-func platformCRToLocal(repoID, providerConfigID uint, cr *provider.ChangeRequest) *po.ChangeRequest {
+func platformCRToLocal(repoID, providerConfigID uint, cr *model.ChangeRequest) *po.ChangeRequest {
 	var labels []string
 	if cr.Labels != nil {
 		labels = cr.Labels
@@ -242,7 +243,7 @@ func platformCRToLocal(repoID, providerConfigID uint, cr *provider.ChangeRequest
 	}
 }
 
-func platformCRToAPI(cr *provider.ChangeRequest) *api.CRDTO {
+func platformCRToAPI(cr *model.ChangeRequest) *api.CRDTO {
 	crNumber, _ := strconv.Atoi(cr.Number)
 	return &api.CRDTO{
 		CRNumber:       crNumber,
@@ -299,7 +300,7 @@ func ListCRsByProvider(ctx context.Context, providerIDStr, owner, repoName, stat
 		return nil, 0, err
 	}
 	crs, total, err := p.ListCRs(ctx, provider.ListCROptions{
-		Owner: owner, Repo: repoName, State: provider.CRState(state), Page: page, PerPage: perPage,
+		Owner: owner, Repo: repoName, State: model.CRState(state), Page: page, PerPage: perPage,
 	})
 	if err != nil {
 		return nil, 0, err

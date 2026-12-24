@@ -16,7 +16,7 @@ import (
 	"github.com/yi-nology/git-manage-service/biz/service/codereview"
 	syncv2 "github.com/yi-nology/git-manage-service/biz/service/sync/v2"
 	"github.com/yi-nology/git-manage-service/pkg/configs"
-	"github.com/yi-nology/go-git-platform/provider"
+	"github.com/yi-nology/go-git-platform/model"
 )
 
 func List(eventType, source, status string, page, pageSize int) ([]api.WebhookEventDTO, int, error) {
@@ -43,7 +43,7 @@ func Retry(eventID uint) error {
 	return dao.Save(&event)
 }
 
-func ProcessIncomingEvent(event *provider.NormalizedEvent, providerCfgID uint) error {
+func ProcessIncomingEvent(event *model.NormalizedEvent, providerCfgID uint) error {
 	dao := db.NewWebhookEventDAO()
 	eventID := event.ID
 

@@ -7,7 +7,7 @@ import (
 
 	"github.com/yi-nology/git-manage-service/biz/model/po"
 	"github.com/yi-nology/go-git-platform/gitbackend"
-	"github.com/yi-nology/go-git-platform/pkg/branchfilter"
+	"github.com/yi-nology/go-git-platform/filter/branchfilter"
 )
 
 type PullExecutor struct {

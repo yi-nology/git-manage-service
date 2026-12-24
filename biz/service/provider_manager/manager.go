@@ -5,7 +5,9 @@ import (
 	"sync"
 	"time"
 
+	"github.com/yi-nology/go-git-platform/model"
 	sdkprov "github.com/yi-nology/go-git-platform/provider"
+	sdkruntime "github.com/yi-nology/go-git-platform/runtime"
 
 	"github.com/yi-nology/git-manage-service/biz/dal/db"
 	"github.com/yi-nology/git-manage-service/biz/model/po"
@@ -20,7 +22,7 @@ var (
 // resolution. It maps configID → sdkprov.Config so that Invalidate() can
 // remove the correct cache entry.
 type ProviderManager struct {
-	mgr     *sdkprov.Manager
+	mgr     *sdkruntime.Manager
 	configs map[uint]sdkprov.Config // configID → last known config
 	mu      sync.RWMutex
 }
@@ -28,7 +30,7 @@ type ProviderManager struct {
 func GetManager() *ProviderManager {
 	once.Do(func() {
 		instance = &ProviderManager{
-			mgr:     sdkprov.NewManager(30*time.Minute, sdkprov.WithMaxSize(200)),
+			mgr:     sdkruntime.NewManager(30*time.Minute, sdkruntime.WithMaxSize(200)),
 			configs: make(map[uint]sdkprov.Config),
 		}
 	})
@@ -48,7 +50,7 @@ func (m *ProviderManager) GetProvider(configID uint) (sdkprov.Provider, error) {
 	}
 
 	sdkCfg := sdkprov.Config{
-		Platform: sdkprov.Platform(cfg.Platform),
+		Platform: model.Platform(cfg.Platform),
 		BaseURL:  cfg.BaseURL,
 		Token:    cred.Secret,
 		SkipTLS:  cfg.SkipTLS,
