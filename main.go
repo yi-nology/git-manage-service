@@ -13,6 +13,11 @@ import (
 	_ "github.com/yi-nology/go-git-platform/adapter/all"
 )
 
+// frontend/dist 是前端构建产物（frontend/.gitignore 忽略），不入库。
+// 以 -tags desktop 构建前必须先执行前端构建（wails build 会按 wails.json 的
+// frontend:build 自动执行，或手动 make build-frontend）；默认 go build ./...
+// 由 //go:build desktop 排除本文件，不依赖 frontend/dist。
+//
 //go:embed frontend/dist
 var assets embed.FS
 

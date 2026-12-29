@@ -47,7 +47,11 @@ git-manage-service
 data/
 
 # Embedded frontend build (keep embed.go tracked)
-pkg/embed/public/
+# 前端构建产物不入库；pkg/embed/public/ 仅在仓库保留占位文件 .gitkeep，
+# 保证全新 clone 后 //go:embed all:public 可编译（真实产物由
+# make build-frontend-integrate / CI release / Dockerfile 填充）。
+pkg/embed/public/*
+!pkg/embed/public/.gitkeep
 pkg/embed/docs/
 pkg/embed/assets/
 pkg/embed/favicon.svg
